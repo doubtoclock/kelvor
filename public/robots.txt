@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kelvor.co.in/sitemap.xml
