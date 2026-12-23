@@ -1,60 +1,58 @@
-import Navbar from "@/components/layout/navbar";
-import { HeroSection } from "@/components/sections/hero/hero-section";
-import { HeroOrchestrator } from "@/components/sections/hero/hero-orchestrator";
-import { SelectedWorkSection } from "@/components/sections/work/selected-work";
-import { ProcessSection } from "@/components/sections/process/process-section";
-import { TeamSection } from "@/components/sections/about/team-section";
-import { FinalCTASection } from "@/components/sections/final-cta/final-cta-section";
-import Footer from "@/components/layout/footer";
-import { AmbientBackground } from "@/components/ui/ambient-background";
-import { Loader } from "@/components/ui/loader";
-import { ScrollReset } from "@/components/utils/scroll-reset";
+import { ContactForm } from "@/components/contact-form";
+import { Cover } from "@/components/cover";
+import { Footer } from "@/components/footer";
+import { HeroBoard } from "@/components/hero-board";
+import { Loader } from "@/components/loader";
+import { Rise } from "@/components/motion";
+import { Process } from "@/components/process";
+import { Services } from "@/components/services";
+import { Team } from "@/components/team";
+import { Work } from "@/components/work";
+import { FOUNDERS, MAIL, PROJECTS, STEPS } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
-      {/* Global atmospheric background — fixed, behind all content */}
-      <AmbientBackground />
+      <Loader />
+      <main id="main">
+        <HeroBoard>
+          <Rise as="h1" lines={["We design", "and build", "software."]} />
+          <p className="lead">Kelvor is a four-person tech studio in India. We make web apps, mobile products and AI tools, from first idea to launch.</p>
+          <p className="act">
+            <a className="btn" href="#contact">Start a project</a>
+            <a className="more" href="#work">See our work</a>
+          </p>
+        </HeroBoard>
 
-      <main className="min-h-screen relative z-[1] selection:bg-[#176B55] selection:text-[#F7F4ED]">
-        <ScrollReset />
-        <Loader />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "Kelvor",
-              "url": "https://kelvor.co.in",
-              "email": "hello@kelvor.co.in",
-              "description": "Kelvor is an independent product studio helping ambitious ideas become thoughtful digital products through strategy, design, web development, and engineering.",
-              "sameAs": [
-                "https://www.linkedin.com/company/kelvor-tech/",
-                "https://x.com/KelvorTech"
-              ]
-            })
-          }}
-        />
-        <Navbar />
-        <HeroOrchestrator>
-          <HeroSection />
-        </HeroOrchestrator>
+        <Work projects={PROJECTS} />
 
-        {/* SECTION 02 - Selected Work & Services (Continuous Experience) */}
-        <SelectedWorkSection />
+        <Services title={<Rise id="services-title" lines={["What we do"]} />} />
 
-        {/* SECTION 04 - Our Process */}
-        <ProcessSection />
+        <Process steps={STEPS} title="How a project runs" />
 
-        {/* SECTION 05 - Have a Project in Mind? (Final CTA) */}
-        <FinalCTASection />
+        <Cover>
+          <Rise lines={["Launch isn’t", "the last move."]} />
+          <p className="lead">In carrom, sinking the red piece only counts once you follow it with another. We stay after launch too: watch it in use, fix what trips people up, ship the next version.</p>
+        </Cover>
 
-        {/* SECTION 06 - About Kelvor (Team) */}
-        <TeamSection />
+        <section className="team" id="team" aria-labelledby="team-title">
+          <div className="team-head">
+            <Rise id="team-title" lines={["Four people,", "start to finish."]} />
+            <p className="lead">There’s no account manager in between. The people you talk to are the people who design and build it.</p>
+          </div>
+          <Team people={FOUNDERS} />
+        </section>
 
-        <Footer />
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <Rise id="contact-title" lines={["Tell us what", "you’re making."]} />
+          <div className="contact-by">
+            <p className="lead">An idea, a rough sketch or a product that needs work. One of the four of us will write back.</p>
+            <p className="mail">Or write to <a href={`mailto:${MAIL}`}>{MAIL}</a></p>
+          </div>
+          <ContactForm />
+        </section>
       </main>
+      <Footer />
     </>
   );
 }
